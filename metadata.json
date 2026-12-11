@@ -1,5 +1,6 @@
 {
-  "name": "أبو كريم باص - حجز التذاكر",
-  "description": "تطبيق العملاء لحجز تذاكر رحلات شركة أبو كريم باص (سمنود / المحلة الكبرى - شرم الشيخ) والمربوط لحظياً مع لوحة التشغيل",
-  "requestFramePermissions": []
+  "name": "أبو كريم باص | Abo Kareem Bus",
+  "description": "منصة حجز رحلات ميكروباص تويوتا هايس بين السمنود والمحلة وطنطا وبنها والمرج ورأس سدر وشرم الشيخ — Abo Kareem Bus intercity booking and fleet manifest platform.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
 }
