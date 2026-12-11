@@ -391,7 +391,7 @@ export function App() {
   }, [activeBookingTrip, activeBookingSeats, policeDiscount]);
 
   return (
-    <div className="min-h-screen bg-[#f4f2f7] flex flex-col">
+    <div className="min-h-screen bg-slate-100 flex flex-col">
       {toast && (
         <div
           className={`fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold border max-w-[92vw] ${
@@ -404,20 +404,20 @@ export function App() {
         </div>
       )}
 
-      <div className="w-full max-w-md mx-auto min-h-screen bg-[#f6f4f9] shadow-2xl flex flex-col relative">
+      <div className="w-full max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl flex flex-col relative">
         {/* Header */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-purple-100 px-4 py-3 flex items-center justify-between gap-2">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-blue-100 px-4 py-3 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setView('search')}
             className="flex items-center gap-2 text-start"
           >
-            <div className="w-9 h-9 rounded-full bg-purple-900 flex items-center justify-center text-white shadow-sm shrink-0">
+            <div className="w-9 h-9 rounded-full bg-slate-900 flex items-center justify-center text-white shadow-sm shrink-0">
               <Bus className="w-5 h-5" />
             </div>
             <div className="leading-tight">
-              <div className="text-sm font-extrabold text-purple-950">{t.brandTitle}</div>
-              <div className="text-[10px] font-semibold text-purple-600">{t.brandSub}</div>
+              <div className="text-sm font-extrabold text-slate-950">{t.brandTitle}</div>
+              <div className="text-[10px] font-semibold text-amber-600">{t.brandSub}</div>
             </div>
           </button>
 
@@ -425,12 +425,12 @@ export function App() {
             <button
               type="button"
               onClick={() => setTicketsOpen(true)}
-              className="px-2.5 py-1.5 rounded-lg bg-purple-50 text-purple-900 text-xs font-bold hover:bg-purple-100 transition flex items-center gap-1"
+              className="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-950 text-xs font-bold hover:bg-blue-100 transition flex items-center gap-1"
             >
               <Ticket className="w-3.5 h-3.5" />
               <span>{t.myTrips}</span>
               {myTickets.length > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-purple-800 text-white text-[10px]">
+                <span className="px-1.5 py-0.2 rounded-full bg-blue-900 text-white text-[10px]">
                   {myTickets.length}
                 </span>
               )}
@@ -438,7 +438,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setLang((l) => (l === 'ar' ? 'en' : 'ar'))}
-              className="px-2.5 py-1.5 rounded-lg border border-purple-200 bg-white text-purple-900 text-xs font-bold hover:bg-purple-50 flex items-center gap-1"
+              className="px-2.5 py-1.5 rounded-lg border border-blue-200 bg-white text-blue-950 text-xs font-bold hover:bg-blue-50 flex items-center gap-1"
             >
               <Globe className="w-3.5 h-3.5" />
               <span>{t.langLabel}</span>
@@ -446,7 +446,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setLoginOpen(true)}
-              className="px-3 py-1.5 rounded-lg bg-purple-800 text-white text-xs font-bold hover:bg-purple-900 flex items-center gap-1"
+              className="px-3 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-bold hover:bg-slate-900 flex items-center gap-1"
             >
               {user ? <User className="w-3.5 h-3.5" /> : <LogIn className="w-3.5 h-3.5" />}
               <span>{user ? user.name.split(' ')[0] : t.login}</span>
@@ -459,17 +459,17 @@ export function App() {
           <main className="flex-1 flex flex-col pb-8">
             <section className="relative h-56 w-full overflow-hidden">
               <img src={busHeroImg} alt="Abou Karim Bus" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-950/90 via-purple-800/75 to-indigo-950/85 flex flex-col justify-center px-5 pb-6">
+              <div className="absolute inset-0 bg-gradient-to-br from-slate-950/92 via-blue-900/80 to-slate-900/88 flex flex-col justify-center px-5 pb-6">
                 <h1 className="text-2xl font-extrabold text-white mb-1.5">{t.heroTitle}</h1>
-                <p className="text-xs sm:text-sm text-purple-100 leading-relaxed max-w-xs">
+                <p className="text-xs sm:text-sm text-amber-100 leading-relaxed max-w-xs">
                   {t.heroSub}
                 </p>
               </div>
             </section>
 
-            <section className="-mt-7 mx-3.5 bg-white rounded-3xl shadow-xl border border-purple-100 p-5 relative z-10">
+            <section className="-mt-7 mx-3.5 bg-white rounded-3xl shadow-xl border border-blue-100 p-5 relative z-10">
               <div className="text-center mb-4">
-                <h2 className="text-base font-extrabold text-purple-900 inline-block border-b-2 border-purple-700 pb-1">
+                <h2 className="text-base font-extrabold text-blue-950 inline-block border-b-2 border-amber-500 pb-1">
                   {t.searchTitle}
                 </h2>
               </div>
@@ -480,7 +480,7 @@ export function App() {
                     type="radio"
                     checked={tripType === 'oneway'}
                     onChange={() => setTripType('oneway')}
-                    className="accent-purple-800 w-4 h-4"
+                    className="accent-blue-900 w-4 h-4"
                   />
                   <span>{t.oneway}</span>
                 </label>
@@ -489,7 +489,7 @@ export function App() {
                     type="radio"
                     checked={tripType === 'roundtrip'}
                     onChange={() => setTripType('roundtrip')}
-                    className="accent-purple-800 w-4 h-4"
+                    className="accent-blue-900 w-4 h-4"
                   />
                   <span>{t.roundtrip}</span>
                 </label>
@@ -523,7 +523,7 @@ export function App() {
                     setFromStation(toStation);
                     setToStation(prevFrom);
                   }}
-                  className="w-8 h-8 rounded-full bg-purple-100 text-purple-800 hover:bg-purple-200 border border-purple-200 flex items-center justify-center shadow-sm"
+                  className="w-8 h-8 rounded-full bg-blue-100 text-amber-600 hover:bg-blue-200 border border-blue-200 flex items-center justify-center shadow-sm"
                 >
                   <ArrowLeftRight className="w-4 h-4" />
                 </button>
@@ -532,7 +532,7 @@ export function App() {
               {/* To */}
               <div className="mb-3">
                 <label className="flex items-center gap-1.5 text-xs font-bold text-gray-700 mb-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-purple-700" />
+                  <MapPin className="w-3.5 h-3.5 text-blue-800" />
                   <span>{t.to}</span>
                 </label>
                 <button
@@ -580,7 +580,7 @@ export function App() {
               <button
                 type="button"
                 onClick={handleSearch}
-                className="w-full py-3.5 rounded-xl bg-purple-800 hover:bg-purple-900 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition"
+                className="w-full py-3.5 rounded-xl bg-blue-900 hover:bg-slate-900 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition"
               >
                 <Search className="w-4 h-4" />
                 <span>{t.searchBtn}</span>
@@ -590,7 +590,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setPolicyOpen(true)}
-                  className="text-xs font-semibold text-purple-700 hover:underline"
+                  className="text-xs font-semibold text-blue-800 hover:underline"
                 >
                   {t.policy}
                 </button>
@@ -602,8 +602,8 @@ export function App() {
         {/* VIEW 2: LOADING */}
         {view === 'loading' && (
           <section className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-            <div className="w-12 h-12 rounded-full border-4 border-purple-200 border-t-purple-800 animate-spin mb-4" />
-            <p className="text-sm font-bold text-purple-900">{t.loading}</p>
+            <div className="w-12 h-12 rounded-full border-4 border-blue-200 border-t-blue-900 animate-spin mb-4" />
+            <p className="text-sm font-bold text-blue-950">{t.loading}</p>
           </section>
         )}
 
@@ -612,7 +612,7 @@ export function App() {
           <main className="flex-1 flex flex-col pb-8">
             <div className="relative h-36 w-full overflow-hidden">
               <img src={busHeroImg} alt="Abou Karim Fleet" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-950/90 via-purple-800/75 to-indigo-950/85 flex flex-col justify-between p-4">
+              <div className="absolute inset-0 bg-gradient-to-br from-slate-950/92 via-blue-900/80 to-slate-900/88 flex flex-col justify-between p-4">
                 <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
@@ -645,13 +645,13 @@ export function App() {
 
             <div className="px-4 pt-4 pb-2 flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-extrabold text-purple-950">{t.availTrips}</h2>
+                <h2 className="text-base font-extrabold text-slate-950">{t.availTrips}</h2>
                 <p className="text-[11px] text-gray-500">{formatArabicDate(travelDate)}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSortAsc((s) => !s)}
-                className="px-3 py-1.5 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-900 shadow-sm flex items-center gap-1"
+                className="px-3 py-1.5 rounded-xl bg-white border border-blue-200 text-xs font-bold text-blue-950 shadow-sm flex items-center gap-1"
               >
                 <span>{sortAsc ? '↑' : '↓'}</span>
                 <span>{t.sortByTime}</span>
@@ -671,7 +671,7 @@ export function App() {
                 return (
                   <div
                     key={key}
-                    className="bg-white rounded-3xl shadow-md border border-purple-100 p-4"
+                    className="bg-white rounded-3xl shadow-md border border-blue-100 p-4"
                   >
                     <div className="flex items-center justify-between mb-3">
                       <span className="px-3 py-1 rounded-full bg-amber-300 text-amber-950 text-xs font-extrabold">
@@ -679,7 +679,7 @@ export function App() {
                       </span>
                       <div className="text-end">
                         <div className="text-xs font-extrabold text-gray-800 flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-purple-700" />
+                          <Clock className="w-3.5 h-3.5 text-blue-800" />
                           <span>{trip.label} ({trip.tripTime})</span>
                         </div>
                         <div className="text-[11px] font-semibold text-gray-500">
@@ -691,16 +691,16 @@ export function App() {
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <div className="flex-1 text-center">
                         <div className="text-[10px] font-bold text-gray-400 mb-0.5">{t.from}</div>
-                        <div className="px-2.5 py-2 rounded-xl bg-purple-100 text-purple-950 text-xs font-extrabold truncate">
+                        <div className="px-2.5 py-2 rounded-xl bg-blue-100 text-slate-950 text-xs font-extrabold truncate">
                           {trip.routeFrom || fromStation}
                         </div>
                       </div>
-                      <div className="w-7 h-7 rounded-full bg-purple-800 text-white flex items-center justify-center text-xs shrink-0 mt-3">
+                      <div className="w-7 h-7 rounded-full bg-blue-900 text-white flex items-center justify-center text-xs shrink-0 mt-3">
                         ⇄
                       </div>
                       <div className="flex-1 text-center">
                         <div className="text-[10px] font-bold text-gray-400 mb-0.5">{t.to}</div>
-                        <div className="px-2.5 py-2 rounded-xl bg-purple-100 text-purple-950 text-xs font-extrabold truncate">
+                        <div className="px-2.5 py-2 rounded-xl bg-blue-100 text-slate-950 text-xs font-extrabold truncate">
                           {trip.routeTo || toStation}
                         </div>
                       </div>
@@ -714,7 +714,7 @@ export function App() {
                         className={`flex-1 py-2.5 px-3 rounded-xl font-bold text-xs text-white transition flex items-center justify-center gap-1 ${
                           isClosed
                             ? 'bg-red-700 opacity-90 cursor-not-allowed'
-                            : 'bg-purple-800 hover:bg-purple-900'
+                            : 'bg-blue-900 hover:bg-slate-900'
                         }`}
                       >
                         {trip.isLocked ? (
@@ -737,16 +737,16 @@ export function App() {
                         )}
                       </button>
 
-                      <div className="text-[11px] font-extrabold text-purple-900 whitespace-nowrap">
+                      <div className="text-[11px] font-extrabold text-blue-950 whitespace-nowrap">
                         {availCount} {t.seatsAvail}
                       </div>
                     </div>
 
                     {isExpanded && !isClosed && (
-                      <div className="mt-4 pt-4 border-t border-purple-100">
+                      <div className="mt-4 pt-4 border-t border-blue-100">
                         <div className="flex items-center justify-center gap-4 text-[11px] font-bold text-gray-600 mb-3">
                           <span className="flex items-center gap-1">
-                            <span className="w-3 h-3 rounded bg-purple-300 inline-block" />
+                            <span className="w-3 h-3 rounded bg-blue-200 inline-block" />
                             {t.avail}
                           </span>
                           <span className="flex items-center gap-1">
@@ -754,7 +754,7 @@ export function App() {
                             {t.booked}
                           </span>
                           <span className="flex items-center gap-1">
-                            <span className="w-3 h-3 rounded bg-purple-900 inline-block" />
+                            <span className="w-3 h-3 rounded bg-slate-900 inline-block" />
                             {t.driver}
                           </span>
                         </div>
@@ -772,7 +772,7 @@ export function App() {
                               }`}
                             >
                               {row.isFrontCab && (
-                                <div className="h-12 rounded-xl bg-purple-900 text-white flex flex-col items-center justify-center text-[11px] font-extrabold">
+                                <div className="h-12 rounded-xl bg-slate-900 text-white flex flex-col items-center justify-center text-[11px] font-extrabold">
                                   <span>D</span>
                                   <span className="text-[9px]">{t.driver}</span>
                                 </div>
@@ -801,10 +801,10 @@ export function App() {
                                       isTaken
                                         ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
                                         : isSel
-                                          ? 'bg-purple-900 text-white ring-2 ring-purple-400'
+                                          ? 'bg-slate-900 text-white ring-2 ring-amber-400'
                                           : isVip
                                             ? 'bg-amber-200 hover:bg-amber-300 text-amber-950'
-                                            : 'bg-purple-300/80 hover:bg-purple-400/80 text-purple-950'
+                                            : 'bg-blue-200/85 hover:bg-blue-300/85 text-slate-950'
                                     }`}
                                   >
                                     <span className="flex items-center gap-0.5">
@@ -823,18 +823,18 @@ export function App() {
 
                         {selectedSeats.length > 0 && (
                           <div className="mt-3 space-y-2">
-                            <div className="bg-purple-50 border border-purple-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs font-bold text-purple-950">
+                            <div className="bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs font-bold text-slate-950">
                               <span>
                                 {t.selectedSeats}: {selectedSeats.join(', ')}
                               </span>
-                              <span className="px-2 py-0.5 rounded-full bg-purple-800 text-white text-[11px]">
+                              <span className="px-2 py-0.5 rounded-full bg-blue-900 text-white text-[11px]">
                                 {selectedSeats.length}
                               </span>
                             </div>
                             <button
                               type="button"
                               onClick={() => openBookingModal(trip)}
-                              className="w-full py-3 rounded-xl bg-purple-800 hover:bg-purple-900 text-white font-extrabold text-sm shadow transition"
+                              className="w-full py-3 rounded-xl bg-blue-900 hover:bg-slate-900 text-white font-extrabold text-sm shadow transition"
                             >
                               {t.confirmSeat} {selectedSeats.length} {t.seatWord}
                             </button>
@@ -855,7 +855,7 @@ export function App() {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4">
           <div className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl max-h-[82vh] flex flex-col shadow-2xl">
             <div className="p-4 border-b border-gray-100 flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-purple-950">
+              <h3 className="text-base font-extrabold text-slate-950">
                 {stationPickerTarget === 'from' ? t.from : t.to}
               </h3>
               <button
@@ -872,7 +872,7 @@ export function App() {
                 value={stationSearch}
                 onChange={(e) => setStationSearch(e.target.value)}
                 placeholder={lang === 'ar' ? 'ابحث باسم المحطة...' : 'Search station...'}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-purple-600"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-800"
               />
             </div>
             <div className="overflow-y-auto p-2 space-y-1 flex-1">
@@ -887,7 +887,7 @@ export function App() {
                     else setToStation(st);
                     setStationPickerTarget(null);
                   }}
-                  className="w-full text-start px-3.5 py-2.5 rounded-xl hover:bg-purple-50 text-sm font-semibold text-gray-800"
+                  className="w-full text-start px-3.5 py-2.5 rounded-xl hover:bg-blue-50 text-sm font-semibold text-gray-800"
                 >
                   {st}
                 </button>
@@ -902,7 +902,7 @@ export function App() {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 p-0 sm:p-4">
           <div className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto shadow-2xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-lg font-extrabold text-purple-950">
+              <h3 className="text-lg font-extrabold text-slate-950">
                 {t.bookSeatTitle} ({activeBookingSeats.join(', ')})
               </h3>
               <button
@@ -915,15 +915,15 @@ export function App() {
             </div>
 
             <div className="text-center mb-4">
-              <span className="inline-block px-4 py-1.5 rounded-xl bg-purple-100 text-purple-900 text-sm font-extrabold">
+              <span className="inline-block px-4 py-1.5 rounded-xl bg-blue-100 text-blue-950 text-sm font-extrabold">
                 {t.totalPrice}: {activeBookingTotal} {t.currency}
               </span>
             </div>
 
-            <div className="bg-purple-50/70 border border-purple-100 rounded-2xl p-3 mb-3">
+            <div className="bg-amber-50/60 border border-blue-100 rounded-2xl p-3 mb-3">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-extrabold text-purple-950 flex items-center gap-1">
-                  <ShieldCheck className="w-4 h-4 text-purple-800" />
+                <span className="text-xs font-extrabold text-slate-950 flex items-center gap-1">
+                  <ShieldCheck className="w-4 h-4 text-amber-600" />
                   {t.policeTitle}
                 </span>
                 <label className="inline-flex items-center gap-1.5 cursor-pointer">
@@ -931,9 +931,9 @@ export function App() {
                     type="checkbox"
                     checked={policeDiscount}
                     onChange={(e) => setPoliceDiscount(e.target.checked)}
-                    className="accent-purple-800 w-4 h-4"
+                    className="accent-blue-900 w-4 h-4"
                   />
-                  <span className="text-xs font-bold text-purple-800">{t.apply}</span>
+                  <span className="text-xs font-bold text-amber-600">{t.apply}</span>
                 </label>
               </div>
               <p className="text-[11px] text-gray-500 mb-2">{t.selectStations}</p>
@@ -941,7 +941,7 @@ export function App() {
                 <select
                   value={modalFrom}
                   onChange={(e) => setModalFrom(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs font-bold"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-bold"
                 >
                   {ALL_STATION_NAMES.map((s) => (
                     <option key={s} value={s}>{s}</option>
@@ -950,7 +950,7 @@ export function App() {
                 <select
                   value={modalTo}
                   onChange={(e) => setModalTo(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs font-bold"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-bold"
                 >
                   {ALL_STATION_NAMES.map((s) => (
                     <option key={s} value={s}>{s}</option>
@@ -1023,7 +1023,7 @@ export function App() {
               type="button"
               disabled={submitting}
               onClick={handleConfirmBooking}
-              className="w-full py-3.5 rounded-xl bg-purple-800 hover:bg-purple-900 disabled:opacity-60 text-white font-extrabold text-sm shadow-md"
+              className="w-full py-3.5 rounded-xl bg-blue-900 hover:bg-slate-900 disabled:opacity-60 text-white font-extrabold text-sm shadow-md"
             >
               {submitting ? '...' : t.payNow}
             </button>
@@ -1036,7 +1036,7 @@ export function App() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
           <div className="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-extrabold text-purple-950">{t.loginTitle}</h3>
+              <h3 className="text-lg font-extrabold text-slate-950">{t.loginTitle}</h3>
               <button
                 type="button"
                 onClick={() => setLoginOpen(false)}
@@ -1065,7 +1065,7 @@ export function App() {
             <button
               type="button"
               onClick={handleLoginSubmit}
-              className="w-full py-3 rounded-xl bg-purple-800 hover:bg-purple-900 text-white font-bold text-sm"
+              className="w-full py-3 rounded-xl bg-blue-900 hover:bg-slate-900 text-white font-bold text-sm"
             >
               {t.confirmLogin}
             </button>
@@ -1078,7 +1078,7 @@ export function App() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
           <div className="w-full max-w-md bg-white rounded-3xl p-5 max-h-[85vh] flex flex-col shadow-2xl">
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
-              <h3 className="text-base font-extrabold text-purple-950">{t.ticketsTitle}</h3>
+              <h3 className="text-base font-extrabold text-slate-950">{t.ticketsTitle}</h3>
               <button
                 type="button"
                 onClick={() => setTicketsOpen(false)}
@@ -1094,10 +1094,10 @@ export function App() {
                 myTickets.map((b) => (
                   <div
                     key={b.id}
-                    className="p-3.5 rounded-2xl border border-purple-200 bg-purple-50/50 space-y-1.5"
+                    className="p-3.5 rounded-2xl border border-blue-200 bg-blue-50/50 space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-purple-900">
+                      <span className="text-xs font-extrabold text-blue-950">
                         {t.seatWord} {b.seat_number}
                       </span>
                       <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
@@ -1144,7 +1144,7 @@ export function App() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
           <div className="w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-base font-extrabold text-purple-950">{t.policy}</h3>
+              <h3 className="text-base font-extrabold text-slate-950">{t.policy}</h3>
               <button
                 type="button"
                 onClick={() => setPolicyOpen(false)}
@@ -1161,7 +1161,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setPolicyOpen(false)}
-              className="w-full py-2.5 rounded-xl bg-purple-800 text-white text-xs font-bold"
+              className="w-full py-2.5 rounded-xl bg-blue-900 text-white text-xs font-bold"
             >
               {lang === 'ar' ? 'حسناً' : 'OK'}
             </button>
